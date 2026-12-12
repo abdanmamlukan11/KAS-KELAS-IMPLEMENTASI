@@ -1,12 +1,10 @@
-### KAS KELAS
+# KAS KELAS
 ### Aplikasi Manajemen Kas Kelas Berbasis Web
 
-## Deskripsi
-KAS KELAS merupakan aplikasi berbasis web yang dikembangkan untuk membantu pengelolaan keuangan kas kelas secara digital. Aplikasi ini memudahkan bendahara dalam mencatat pembayaran kas, mengelola pemasukan dan pengeluaran, serta melihat laporan keuangan kelas.
+## Tentang Proyek
+KAS KELAS merupakan aplikasi berbasis web untuk membantu pengelolaan keuangan kas kelas secara digital. Aplikasi ini membantu bendahara dalam mengelola data siswa, pembayaran kas, pemasukan, pengeluaran, dan laporan keuangan.
 
-Aplikasi ini dibuat sebagai proyek pengembangan perangkat lunak untuk membantu menggantikan pencatatan kas secara manual.
-
-## Fitur Utama
+## Fitur Aplikasi
 - Login aplikasi.
 - Dashboard ringkasan keuangan.
 - Pengelolaan data siswa.
@@ -14,17 +12,16 @@ Aplikasi ini dibuat sebagai proyek pengembangan perangkat lunak untuk membantu m
 - Pencatatan pemasukan dan pengeluaran.
 - Laporan dan ringkasan kas kelas.
 
-## Teknologi yang Digunakan
-| Teknologi | Kegunaan |
-|---|---|
-| Python | Bahasa pemrograman backend |
-| Flask | Framework backend dan REST API |
-| SQLite | Penyimpanan database |
-| HTML5 | Struktur halaman web |
-| CSS3 | Tampilan dan desain antarmuka |
-| JavaScript | Logika interaksi frontend |
-| Vue.js 3 | Pengelolaan tampilan frontend |
-| Flask-CORS | Mengatur komunikasi frontend dan backend |
+## Teknologi
+- Python
+- Flask
+- SQLite
+- HTML5
+- CSS3
+- JavaScript
+- Vue.js 3
+- Flask-CORS
+- PythonAnywhere
 
 ## Struktur Repository
 ```text
@@ -34,41 +31,29 @@ KAS-KELAS-IMPLEMENTASI/
 │   └── requirements.txt
 ├── frontend/
 │   └── index.html
+├── docs/
+│   ├── README.md
+│   ├── TECH-STACK.md
+│   ├── DATABASE.md
+│   └── diagram UML
 ├── .gitattributes
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
-## Cara Menjalankan Aplikasi
+## Dokumentasi Proyek
 
-### 1. Persiapan
-Pastikan Python sudah terpasang di komputer.
-
-### 2. Instalasi Dependensi
-Buka terminal pada folder proyek, kemudian jalankan:
-
-```bash
-pip install -r backend/requirements.txt
-```
-
-### 3. Menjalankan Backend
-Masuk ke folder backend:
-
-```bash
-cd backend
-python app.py
-```
-
-### 4. Menjalankan Frontend
-Buka file `frontend/index.html` melalui browser atau jalankan menggunakan server lokal.
+| Dokumentasi | Keterangan |
+|---|---|
+| [Diagram UML](docs/README.md) | Kumpulan tujuh diagram UML |
+| [Tech Stack dan Arsitektur](docs/TECH-STACK.md) | Teknologi dan alur sistem |
+| [Database](docs/DATABASE.md) | Struktur database aplikasi |
 
 ## Platform
-Aplikasi dikembangkan sebagai aplikasi web yang dapat diakses melalui browser pada komputer maupun perangkat Android.
+Aplikasi berbasis web yang dapat diakses melalui browser komputer, laptop, dan Android.
 
-## Tujuan Pengembangan
-Membangun sistem pengelolaan kas kelas yang lebih terstruktur, mempermudah pencatatan transaksi, serta membantu bendahara menyajikan informasi keuangan kelas.
-
-## Repository
-GitHub: https://github.com/abdanmamlukan11/KAS-KELAS-IMPLEMENTASI
+## Repository GitHub
+https://github.com/abdanmamlukan11/KAS-KELAS-IMPLEMENTASI
 
 ---
 **KAS KELAS — Aplikasi Manajemen Kas Kelas Berbasis Web**
