@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAS KELAS - Manajemen Kas Kelas</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #24324b;
+        }
+        button, input, select { font: inherit; }
+        button { cursor: pointer; border: 0; }
+        .login-page {
+            min-height: 100vh; display: flex; align-items: center;
+            justify-content: center; padding: 20px;
+            background: linear-gradient(135deg, #164eaa, #397de0);
+        }
+        .login-card {
+            background: white; width: 100%; max-width: 410px;
+            padding: 36px; border-radius: 18px;
+            box-shadow: 0 15px 45px #102d5c55;
+        }
+        .brand { color: #2164c5; font-size: 27px; font-weight: 800; }
+        .muted { color: #8390a5; font-size: 14px; margin-top: 8px; }
+        .field { margin-top: 20px; }
+        .field label { display: block; margin-bottom: 8px; font-size: 14px; }
+        .field input, .field select {
+            width: 100%; padding: 12px 13px; border: 1px solid #dce3ef;
+            border-radius: 8px; outline: none; background: white;
+        }
+        .field input:focus, .field select:focus { border-color: #3478d4; }
+        .primary {
+            background: #2868c7; color: white; padding: 11px 16px;
+            border-radius: 8px; font-weight: 600;
+        }
+        .primary:hover { background: #1c55a9; }
+        .full { width: 100%; margin-top: 24px; }
+        .error { color: #d43d3d; font-size: 13px; margin-top: 12px; }
+        .app { display: flex; min-height: 100vh; }
+        .sidebar {
+            width: 245px; flex-shrink: 0; background: #fff;
+            border-right: 1px solid #e8edf5; padding: 25px 16px;
+        }
+        .logo { font-size: 22px; font-weight: 800; color: #2467c5; padding: 5px 12px 30px; }
+        .menu-label {
+            color: #a0aabd; font-size: 11px; font-weight: bold;
+            padding: 10px 12px; letter-spacing: 1px;
+        }
+        .nav {
+            display: block; width: 100%; text-align: left;
+            padding: 13px 12px; border-radius: 8px;
+            background: transparent; color: #63718a;
+            margin-bottom: 5px; font-size: 14px;
+        }
+        .nav:hover, .nav.active { background: #eaf2ff; color: #2164c5; font-weight: bold; }
+        .main { flex: 1; min-width: 0; }
+        .topbar {
+            height: 75px; background: white; border-bottom: 1px solid #e8edf5;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 30px;
+        }
+        .topbar h2 { font-size: 19px; }
+        .user { color: #64728a; font-size: 13px; }
+        .content { padding: 30px; max-width: 1450px; margin: auto; }
+        .welcome { margin-bottom: 25px; }
+        .welcome h1 { font-size: 24px; margin-bottom: 8px; }
+        .welcome p { color: #8793a7; font-size: 14px; }
+        .cards {
+            display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px; margin-bottom: 25px;
+        }
+        .stat {
+            background: white; padding: 22px; border-radius: 12px;
+            border: 1px solid #edf0f5;
+        }
+        .stat-label { color: #8490a4; font-size: 13px; }
+        .stat-value { font-size: 23px; font-weight: bold; margin-top: 13px; }
+        .stat-icon {
+            width: 38px; height: 38px; border-radius: 10px;
+            display: grid; place-items: center; margin-bottom: 16px;
+            background: #eaf2ff; color: #2868c7; font-weight: bold;
+        }
+        .panel {
+            background: white; border: 1px solid #edf0f5;
+            border-radius: 12px; padding: 22px; margin-bottom: 20px;
+        }
+        .panel-head {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 12px; margin-bottom: 18px; flex-wrap: wrap;
+        }
+        .panel h3 { font-size: 17px; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 580px; }
+        th, td {
+            text-align: left; padding: 14px 12px;
+            border-bottom: 1px solid #edf0f5; font-size: 13px;
+        }
+        th { color: #8995a8; font-weight: 600; background: #fafbfd; }
+        .status {
+            display: inline-block; padding: 6px 10px;
+            border-radius: 20px; font-size: 11px; font-weight: bold;
+        }
+        .paid { color: #16834c; background: #e4f7ed; }
+        .unpaid { color: #c27b12; background: #fff3db; }
+        .danger {
+            color: white; background: #dc4b4b; padding: 8px 11px;
+            border-radius: 7px; font-size: 12px;
+        }
+        .small-btn { padding: 8px 11px; border-radius: 7px; font-size: 12px; }
+        .form-grid {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 16px;
+        }
+        .empty { color: #8b96a8; text-align: center; padding: 25px; }
+        .notice {
+            padding: 12px 15px; background: #eaf2ff; color: #245da8;
+            border-radius: 8px; font-size: 13px; margin-bottom: 18px;
+        }
+        .logout {
+            color: #d34b4b; background: #fff0f0; padding: 9px 12px;
+            border-radius: 7px; font-size: 13px;
+        }
+        .report-total {
+            display: flex; justify-content: space-between; padding: 14px 0;
+            border-bottom: 1px solid #edf0f5; font-size: 14px;
+        }
+        @media(max-width: 950px) {
+            .cards { grid-template-columns: repeat(2, 1fr); }
+            .sidebar { width: 205px; }
+            .content { padding: 20px; }
+        }
+        @media(max-width: 650px) {
+            .app { display: block; }
+            .sidebar { width: 100%; padding: 12px; }
+            .logo { padding: 8px 10px 14px; }
+            .menu-label { display: none; }
+            .nav { display: inline-block; width: auto; margin: 3px; padding: 9px; }
+            .topbar { padding: 0 16px; height: 62px; }
+            .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .stat { padding: 15px; }
+            .stat-value { font-size: 17px; }
+            .content { padding: 16px; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+
+    <!-- LOGIN -->
+    <section v-if="!user" class="login-page">
+        <div class="login-card">
+            <div class="brand">KAS KELAS</div>
+            <p class="muted">Sistem Informasi Manajemen Kas Kelas R7T</p>
+
+            <div class="field">
+                <label>Username</label>
+                <input v-model="loginForm.username" placeholder="Masukkan username">
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input v-model="loginForm.password" type="password"
+                       placeholder="Masukkan password"
+                       @keyup.enter="login">
+            </div>
+            <button class="primary full" @click="login">Masuk</button>
+            <p v-if="error" class="error">{{ error }}</p>
+        </div>
+    </section>
+
+    <!-- APLIKASI -->
+    <div v-else class="app">
+        <aside class="sidebar">
+            <div class="logo">KAS KELAS</div>
+            <div class="menu-label">MENU UTAMA</div>
+
+            <button class="nav" :class="{active: page==='dashboard'}"
+                    @click="go('dashboard')">▦ &nbsp; Dashboard</button>
+            <button class="nav" :class="{active: page==='students'}"
+                    @click="go('students')">♙ &nbsp; Data Siswa</button>
+            <button class="nav" :class="{active: page==='payments'}"
+                    @click="go('payments')">▤ &nbsp; Pembayaran Kas</button>
+            <button class="nav" :class="{active: page==='transactions'}"
+                    @click="go('transactions')">⇄ &nbsp; Pemasukan & Pengeluaran</button>
+            <button class="nav" :class="{active: page==='reports'}"
+                    @click="go('reports')">▧ &nbsp; Laporan Kas</button>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <h2>{{ pageTitle }}</h2>
+                <div>
+                    <span class="user">{{ user.name }} &nbsp; | &nbsp; {{ user.role }}</span>
+                    <button class="logout" @click="logout">Keluar</button>
+                </div>
+            </header>
+
+            <section class="content">
+                <div v-if="message" class="notice">{{ message }}</div>
+
+                <!-- DASHBOARD -->
+                <div v-if="page==='dashboard'">
+                    <div class="welcome">
+                        <h1>Selamat Datang di KAS KELAS 👋</h1>
+                        <p>Ringkasan informasi keuangan kelas R7T.</p>
+                    </div>
+
+                    <div class="cards">
+                        <div class="stat">
+                            <div class="stat-icon">♙</div>
+                            <div class="stat-label">Total Siswa</div>
+                            <div class="stat-value">{{ summary.total_students }}</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-icon">＋</div>
+                            <div class="stat-label">Total Pemasukan</div>
+                            <div class="stat-value">{{ rupiah(summary.total_income) }}</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-icon">－</div>
+                            <div class="stat-label">Total Pengeluaran</div>
+                            <div class="stat-value">{{ rupiah(summary.total_expenses) }}</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-icon">Rp</div>
+                            <div class="stat-label">Saldo Kas</div>
+                            <div class="stat-value">{{ rupiah(summary.balance) }}</div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-head">
+                            <h3>Informasi Pembayaran</h3>
+                            <span class="status unpaid">{{ summary.unpaid }} Belum Bayar</span>
+                        </div>
+                        <p class="muted">
+                            Jumlah pembayaran kas yang masih belum lunas pada periode berjalan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- DATA SISWA -->
+                <div v-if="page==='students'">
+                    <div class="panel">
+                        <div class="panel-head">
+                            <h3>Data Siswa Kelas R7T</h3>
+                        </div>
+
+                        <form v-if="user.role==='bendahara'" @submit.prevent="addStudent">
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label>Nama Siswa</label>
+                                    <input v-model="studentForm.name" required placeholder="Nama lengkap">
+                                </div>
+                                <div class="field">
+                                    <label>NPM</label>
+                                    <input v-model="studentForm.npm" required placeholder="Nomor Pokok Mahasiswa">
+                                </div>
+                            </div>
+                            <button class="primary" style="margin-top:15px">+ Tambah Siswa</button>
+                        </form>
+                    </div>
+
+                    <div class="panel">
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr>
+                                    <th>No</th><th>Nama Siswa</th><th>NPM</th>
+                                    <th>Kelas</th><th v-if="user.role==='bendahara'">Aksi</th>
+                                </tr></thead>
+                                <tbody>
+                                    <tr v-for="(student,index) in students" :key="student.id">
+                                        <td>{{ index+1 }}</td>
+                                        <td>{{ student.name }}</td>
+                                        <td>{{ student.npm }}</td>
+                                        <td>{{ student.class_name }}</td>
+                                        <td v-if="user.role==='bendahara'">
+                                            <button class="danger" @click="deleteStudent(student.id)">Hapus</button>
+                                        </td>
+                                    </tr>
+                                    <tr v-if="students.length===0">
+                                        <td colspan="5" class="empty">Belum ada data siswa.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PEMBAYARAN -->
+                <div v-if="page==='payments'">
+                    <div class="panel">
+                        <div class="panel-head">
+                            <h3>Daftar Pembayaran Kas</h3>
+                            <span class="muted">Iuran kas: Rp10.000 per siswa</span>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr>
+                                    <th>No</th><th>Nama Siswa</th><th>NPM</th>
+                                    <th>Periode</th><th>Nominal</th><th>Status</th>
+                                    <th v-if="user.role==='bendahara'">Aksi</th>
+                                </tr></thead>
+                                <tbody>
+                                    <tr v-for="(payment,index) in payments" :key="payment.id">
+                                        <td>{{ index+1 }}</td>
+                                        <td>{{ payment.name }}</td>
+                                        <td>{{ payment.npm }}</td>
+                                        <td>{{ payment.month }}</td>
+                                        <td>{{ rupiah(payment.amount) }}</td>
+                                        <td>
+                                            <span class="status"
+                                                :class="payment.status==='Lunas'?'paid':'unpaid'">
+                                                {{ payment.status }}
+                                            </span>
+                                        </td>
+                                        <td v-if="user.role==='bendahara'">
+                                            <button v-if="payment.status!=='Lunas'"
+                                                class="primary small-btn"
+                                                @click="markPaid(payment.id)">Tandai Lunas</button>
+                                            <span v-else class="muted">Selesai</span>
+                                        </td>
+                                    </tr>
+                                    <tr v-if="payments.length===0">
+                                        <td colspan="7" class="empty">Belum ada data pembayaran.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TRANSAKSI -->
+                <div v-if="page==='transactions'">
+                    <div v-if="user.role==='bendahara'" class="panel">
+                        <h3>Tambah Transaksi</h3>
+                        <form @submit.prevent="addTransaction">
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label>Jenis Transaksi</label>
+                                    <select v-model="transactionForm.type">
+                                        <option>Pemasukan</option>
+                                        <option>Pengeluaran</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label>Nominal (Rp)</label>
+                                    <input v-model="transactionForm.amount" type="number"
+                                           min="1" required placeholder="Contoh: 50000">
+                                </div>
+                                <div class="field">
+                                    <label>Keterangan</label>
+                                    <input v-model="transactionForm.description"
+                                           required placeholder="Contoh: Pembelian alat kebersihan">
+                                </div>
+                                <div class="field">
+                                    <label>Tanggal</label>
+                                    <input v-model="transactionForm.transaction_date"
+                                           type="date" required>
+                                </div>
+                            </div>
+                            <button class="primary" style="margin-top:16px">Simpan Transaksi</button>
+                        </form>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-head"><h3>Riwayat Transaksi</h3></div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr>
+                                    <th>No</th><th>Tanggal</th><th>Jenis</th>
+                                    <th>Keterangan</th><th>Nominal</th>
+                                </tr></thead>
+                                <tbody>
+                                    <tr v-for="(item,index) in transactions" :key="item.id">
+                                        <td>{{ index+1 }}</td>
+                                        <td>{{ item.transaction_date }}</td>
+                                        <td>
+                                            <span class="status"
+                                                :class="item.type==='Pemasukan'?'paid':'unpaid'">
+                                                {{ item.type }}
+                                            </span>
+                                        </td>
+                                        <td>{{ item.description }}</td>
+                                        <td>{{ rupiah(item.amount) }}</td>
+                                    </tr>
+                                    <tr v-if="transactions.length===0">
+                                        <td colspan="5" class="empty">Belum ada transaksi.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LAPORAN -->
+                <div v-if="page==='reports'">
+                    <div class="panel">
+                        <div class="panel-head">
+                            <h3>Laporan Keuangan Kas Kelas R7T</h3>
+                            <button class="primary" @click="loadAll">Perbarui Laporan</button>
+                        </div>
+                        <div class="report-total">
+                            <span>Total Siswa</span>
+                            <strong>{{ summary.total_students }} orang</strong>
+                        </div>
+                        <div class="report-total">
+                            <span>Total Pemasukan</span>
+                            <strong>{{ rupiah(summary.total_income) }}</strong>
+                        </div>
+                        <div class="report-total">
+                            <span>Total Pengeluaran</span>
+                            <strong>{{ rupiah(summary.total_expenses) }}</strong>
+                        </div>
+                        <div class="report-total">
+                            <span>Saldo Akhir</span>
+                            <strong style="color:#16834c">{{ rupiah(summary.balance) }}</strong>
+                        </div>
+                        <div class="report-total">
+                            <span>Pembayaran Belum Lunas</span>
+                            <strong>{{ summary.unpaid }} pembayaran</strong>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Riwayat Transaksi</h3>
+                        <div class="table-wrap" style="margin-top:15px">
+                            <table>
+                                <thead><tr>
+                                    <th>Tanggal</th><th>Jenis</th>
+                                    <th>Keterangan</th><th>Nominal</th>
+                                </tr></thead>
+                                <tbody>
+                                    <tr v-for="item in transactions" :key="item.id">
+                                        <td>{{ item.transaction_date }}</td>
+                                        <td>{{ item.type }}</td>
+                                        <td>{{ item.description }}</td>
+                                        <td>{{ rupiah(item.amount) }}</td>
+                                    </tr>
+                                    <tr v-if="transactions.length===0">
+                                        <td colspan="4" class="empty">Belum ada transaksi.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+</div>
+
+<script>
+const { createApp } = Vue;
+
+createApp({
+    data() {
+        return {
+            api: "https://folks-commit-legs-wheel.trycloudflare.com/api",
+            user: null,
+            page: "dashboard",
+            error: "",
+            message: "",
+            loginForm: { username: "", password: "" },
+            studentForm: { name: "", npm: "" },
+            transactionForm: {
+                type: "Pemasukan",
+                description: "",
+                amount: "",
+                transaction_date: new Date().toISOString().slice(0, 10)
+            },
+            summary: {
+                total_students: 0,
+                total_income: 0,
+                total_expenses: 0,
+                balance: 0,
+                unpaid: 0
+            },
+            students: [],
+            payments: [],
+            transactions: []
+        };
+    },
+    computed: {
+        pageTitle() {
+            const titles = {
+                dashboard: "Dashboard",
+                students: "Data Siswa",
+                payments: "Pembayaran Kas",
+                transactions: "Pemasukan & Pengeluaran",
+                reports: "Laporan Kas"
+            };
+            return titles[this.page];
+        }
+    },
+    methods: {
+        async request(path, options = {}) {
+            const response = await fetch(this.api + path, {
+                headers: { "Content-Type": "application/json" },
+                ...options
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Terjadi kesalahan");
+            }
+            return result;
+        },
+
+        async login() {
+            this.error = "";
+            try {
+                const result = await this.request("/login", {
+                    method: "POST",
+                    body: JSON.stringify(this.loginForm)
+                });
+                this.user = result.user;
+                this.page = "dashboard";
+                await this.loadAll();
+            } catch (err) {
+                this.error = err.message;
+            }
+        },
+
+        logout() {
+            this.user = null;
+            this.loginForm = { username: "", password: "" };
+            this.message = "";
+        },
+
+        go(page) {
+            this.page = page;
+            this.message = "";
+            this.loadAll();
+        },
+
+        rupiah(value) {
+            return new Intl.NumberFormat("id-ID", {
+                style: "currency",
+                currency: "IDR",
+                maximumFractionDigits: 0
+            }).format(value || 0);
+        },
+
+        async loadAll() {
+            try {
+                const [summary, students, payments, transactions] =
+                    await Promise.all([
+                        this.request("/summary"),
+                        this.request("/students"),
+                        this.request("/payments"),
+                        this.request("/transactions")
+                    ]);
+
+                this.summary = summary;
+                this.students = students;
+                this.payments = payments;
+                this.transactions = transactions;
+            } catch (err) {
+                this.message = "Gagal mengambil data. Pastikan server Python sudah berjalan.";
+            }
+        },
+
+        async addStudent() {
+            try {
+                await this.request("/students", {
+                    method: "POST",
+                    body: JSON.stringify(this.studentForm)
+                });
+                this.studentForm = { name: "", npm: "" };
+                this.message = "Data siswa berhasil ditambahkan.";
+                await this.loadAll();
+            } catch (err) {
+                this.message = err.message;
+            }
+        },
+
+        async deleteStudent(id) {
+            if (!confirm("Yakin ingin menghapus data siswa ini?")) return;
+            try {
+                await this.request("/students/" + id, { method: "DELETE" });
+                this.message = "Data siswa berhasil dihapus.";
+                await this.loadAll();
+            } catch (err) {
+                this.message = err.message;
+            }
+        },
+
+        async markPaid(id) {
+            try {
+                await this.request("/payments/" + id + "/pay", {
+                    method: "PUT"
+                });
+                this.message = "Pembayaran berhasil dicatat sebagai lunas.";
+                await this.loadAll();
+            } catch (err) {
+                this.message = err.message;
+            }
+        },
+
+        async addTransaction() {
+            try {
+                await this.request("/transactions", {
+                    method: "POST",
+                    body: JSON.stringify(this.transactionForm)
+                });
+
+                this.transactionForm = {
+                    type: "Pemasukan",
+                    description: "",
+                    amount: "",
+                    transaction_date: new Date().toISOString().slice(0, 10)
+                };
+
+                this.message = "Transaksi berhasil disimpan.";
+                await this.loadAll();
+            } catch (err) {
+                this.message = err.message;
+            }
+        }
+    }
+}).mount("#app");
+</script>
+</body>
+</html>

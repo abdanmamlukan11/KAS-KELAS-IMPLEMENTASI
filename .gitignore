@@ -1,0 +1,4 @@
+backend/venv/
+backend/kas_kelas.db
+**/__pycache__/
+*.pyc
